@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMBRELLA — Connect • Love • Share</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="lightbox" class="lightbox-overlay hidden" role="dialog" aria-modal="true" onclick="if(event.target===this) closeLightbox()">
+    <div id="lightboxBody" style="text-align:center;width:100%;max-width:460px;"></div>
+    <button class="primary-btn" style="margin-top:16px;" type="button" onclick="closeLightbox()">✕ Close</button>
+  </div>
+
+  <div id="vaultLockOverlay" class="lightbox-overlay hidden" role="dialog" aria-modal="true">
+    <div class="lock-card">
+      <div style="font-size:2.4rem;margin-bottom:8px;">🔒</div>
+      <h2 style="font-size:1.15rem;margin-bottom:6px;">UMBRELLA Vault Locked</h2>
+      <p class="feature-note" style="margin-bottom:14px;">Enter your PIN to unlock.</p>
+      <input id="unlockPinInput" class="text-input" style="width:100%;text-align:center;letter-spacing:0.25em;margin-bottom:12px;" type="password" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') unlockVault()" />
+      <button class="primary-btn" style="width:100%;" type="button" onclick="unlockVault()">Unlock</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>UMBRELLA. 👑</h1>
+        <p>Connect • Love • Share ♡</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" type="button" title="Search" onclick="openFeature('Search')">⌕</button>
+        <button class="icon-btn" type="button" title="Voice Calls" onclick="openFeature('Calls')">☎</button>
+        <button class="icon-btn" type="button" title="Video Calls" onclick="openFeature('Video call')">▣</button>
+        <button class="icon-btn" type="button" title="Notifications" onclick="openFeature('Notifications')">♧</button>
+      </div>
+    </header>
+
+    <main id="homeView">
+      <section class="section">
+        <div class="stories-row" id="storiesRow"></div>
+      </section>
+
+      <section class="section">
+        <article class="card">
+          <div class="post-header">
+            <div class="user-meta">
+              <div class="avatar-circle">E</div>
+              <div>
+                <div class="user-name">Eyobeliu</div>
+                <div class="user-handle">@umbrella_official</div>
+              </div>
+            </div>
+            <button class="icon-btn" type="button" title="Post options" onclick="showToast('Post link copied to clipboard')">⋯</button>
+          </div>
+          <div class="post-media">
+            <div class="big-emoji">☂️💜</div>
+            <div class="media-text">Connect • Love • Share</div>
+          </div>
+          <div class="post-actions">
+            <div class="post-actions-left">
+              <button class="action-chip" id="likeBtn" type="button" onclick="toggleLike()">♡</button>
+              <button class="action-chip" type="button" onclick="openFeature('Chat')">○</button>
+              <button class="action-chip" type="button" onclick="showToast('Shared Eyobeliu’s post')">□</button>
+            </div>
+            <button class="action-chip" id="saveBtn" type="button" onclick="toggleSave()">♧</button>
+          </div>
+          <div class="likes-count" id="likesCount">0 likes</div>
+          <p class="caption"><strong>Eyobeliu</strong> Welcome to my world. 💜</p>
+        </article>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Suggested for you</div>
+        <div class="card suggest-row">
+          <div class="user-meta">
+            <div class="avatar-circle alt">S</div>
+            <div>
+              <div class="user-name">Sara ♡</div>
+              <div class="user-handle">Suggested connection</div>
+            </div>
+          </div>
+          <button class="primary-btn" id="followBtn" type="button" onclick="toggleFollow()">Follow</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card relationship-card">
+          <h2>♡ Our Relationship ♡</h2>
+          <p>Together, connected ♡</p>
+          <div class="infinity-row">
+            <span class="bond-node">Y</span><span>∞</span><span class="bond-node">♡</span>
+          </div>
+          <div class="partner-actions">
+            <button class="action-chip" type="button" onclick="openFeature('Chat')">Chat</button>
+            <button class="action-chip" type="button" onclick="openFeature('Calls')">Calls</button>
+            <button class="action-chip" type="button" onclick="openFeature('Video call')">Video call</button>
+            <button class="action-chip" type="button" onclick="openFeature('Gift')">Gift</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">⚡ Quick Access</div>
+        <div class="quick-grid">
+          <button class="quick-btn" type="button" onclick="openFeature('Music')"><span class="emoji">🎵</span><span>Music</span></button>
+          <button class="quick-btn" type="button" onclick="openFeature('Museum')"><span class="emoji">🏛️</span><span>Museum</span></button>
+          <button class="quick-btn" type="button" onclick="openFeature('Games')"><span class="emoji">🎮</span><span>Games</span></button>
+          <button class="quick-btn" type="button" onclick="openFeature('Cinema')"><span class="emoji">🎬</span><span>Cinema</span></button>
+          <button class="quick-btn" type="button" onclick="openFeature('Dates')"><span class="emoji">💞</span><span>Dates</span></button>
+          <button class="quick-btn" type="button" onclick="openFeature('Settings')"><span class="emoji">⚙️</span><span>Settings</span></button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card welcome-card">
+          <h3>Welcome to UMBRELLA</h3>
+          <p>Connect, love and share special moments.</p>
+        </div>
+      </section>
+    </main>
+
+    <section id="featureView" class="hidden">
+      <div class="card">
+        <div class="feature-header">
+          <h2 id="featureTitle" style="font-size:1.05rem;">Games</h2>
+          <button class="back-btn" type="button" onclick="goHome()">← Back Home</button>
+        </div>
+        <div id="featureContent"></div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button class="nav-btn active" data-nav="Home" type="button" onclick="goHome()"><span class="ico">🏠</span><span>Home</span></button>
+    <button class="nav-btn" data-nav="Search" type="button" onclick="openFeature('Search')"><span class="ico">⌕</span><span>Search</span></button>
+    <button class="nav-btn" data-nav="Create" type="button" onclick="openFeature('Create')"><span class="ico">＋</span><span>Create</span></button>
+    <button class="nav-btn" data-nav="Reels" type="button" onclick="openFeature('Reels')"><span class="ico">▷</span><span>Reels</span></button>
+    <button class="nav-btn" data-nav="Relationship" type="button" onclick="openFeature('Relationship')"><span class="ico">♡</span><span>Love</span></button>
+    <button class="nav-btn" data-nav="Profile" type="button" onclick="openFeature('Profile')"><span class="ico">👤</span><span>Profile</span></button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
